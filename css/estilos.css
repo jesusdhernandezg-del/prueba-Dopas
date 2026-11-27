@@ -1,0 +1,514 @@
+/* =========================================
+   1. RESET Y CONFIGURACIÓN BASE
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #070c15;
+  color: #f1f5f9;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================================
+   2. ENCABEZADO, LOGO Y NAVEGACIÓN
+   ========================================= */
+header {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  border-bottom: 1px solid #1e293b;
+}
+
+header .marca-contenedor {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+header .marca-contenedor img {
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 10px;
+  transition: transform 0.25s ease;
+}
+header .marca-contenedor img:hover {
+  transform: scale(1.04);
+}
+header h1 {
+  font-size: 1.5rem;
+  color: #f8fafc;
+  letter-spacing: 0.5px;
+}
+
+header .rif {
+  display: block;
+  font-size: 0.9rem;
+  color: #38bdf8;
+  margin-top: 2px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+nav a:hover {
+  color: #facc15;
+  background-color: rgba(250, 204, 21, 0.08);
+}
+
+/* =========================================
+   3. CONTENEDOR PRINCIPAL Y SECCIONES
+   ========================================= */
+main {
+  max-width: 1320px;
+  margin: 28px auto 48px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+section {
+  background-color: #121a2b;
+  padding: 32px 28px;
+  border-radius: 12px;
+  border: 1px solid #24334d;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.encabezado-seccion {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.encabezado-seccion h2 {
+  font-size: 1.8rem;
+  color: #facc15;
+  margin-bottom: 6px;
+}
+
+.encabezado-seccion p {
+  color: #cbd5e1;
+  font-size: 0.98rem;
+}
+
+/* =========================================
+   4. BIENVENIDA (HERO) Y GALERÍA VISUAL
+   ========================================= */
+.hero {
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(180deg, #162138 0%, #121a2b 100%);
+}
+
+.etiqueta-hero {
+  display: inline-block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #7dd3fc;
+  background-color: #0c2740;
+  border: 1px solid #1d4ed8;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  color: #facc15;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  max-width: 720px;
+  margin: 0 auto 20px;
+  color: #e2e8f0;
+}
+
+.boton-enlace {
+  display: inline-block;
+  background-color: #facc15;
+  color: #0f172a;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 11px 22px;
+  border-radius: 8px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.boton-enlace:hover {
+  background-color: #fde047;
+  transform: translateY(-2px);
+}
+
+.galeria-hero {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.foto-muestra {
+  background-color: #0b101c;
+  border: 1px solid #24334d;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.foto-muestra:hover {
+  transform: translateY(-3px);
+  border-color: #38bdf8;
+}
+
+.foto-muestra img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.foto-muestra figcaption {
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #facc15;
+  text-align: center;
+}
+
+/* =========================================
+   5. MENÚ EN CSS GRID Y TARJETAS
+   ========================================= */
+.grid-categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.tarjeta-categoria {
+  background-color: #0c1320;
+  border: 1px solid #24334d;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.tarjeta-categoria h3 {
+  color: #facc15;
+  font-size: 1.2rem;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.lista-platos {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plato-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.precio {
+  color: #facc15;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.lista-platos p {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+/* =========================================
+   6. HORARIOS, FORMULARIO Y PIE DE PÁGINA
+   ========================================= */
+.lista-horarios {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.lista-horarios li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background-color: #0c1320;
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+}
+
+.formulario-pedido {
+  display: grid;
+  gap: 14px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.formulario-pedido label {
+  font-weight: bold;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+}
+
+.formulario-pedido input,
+.formulario-pedido textarea,
+.formulario-pedido select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background-color: #0b101c;
+  color: #f8fafc;
+  font-family: inherit;
+}
+
+.formulario-pedido button {
+  background-color: #facc15;
+  color: #0f172a;
+  font-weight: bold;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.formulario-pedido button:hover {
+  background-color: #fde047;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  border-top: 1px solid #1e293b;
+}
+
+
+ /* =========================================
+   7. adaptacion a pantallas pequeñas
+   ========================================= */
+@media (max-width: 768px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  header .marca-contenedor {
+    flex-direction: column;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .galeria-hero {
+    grid-template-columns: 1fr;
+  }
+}
+header nav {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 24px;
+}
+
+header nav a {
+  margin-left: 0; /* Evita que un margin-left viejo desplace los enlaces */
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+header nav a:hover {
+  color: #38bdf8;
+}
+/* =========================================
+   8. ESTILOS PARA LA SECCIÓN DE COMBOS
+   ========================================= */ 
+#combos h2,
+#combos p {
+  text-align: center;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #0b0f19;
+  border-radius: 6px;
+  overflow: hidden;
+  text-align: left;
+}
+
+th,
+td {
+  border: 1px solid #26334d;
+  padding: 12px 14px;
+}
+
+th {
+  background-color: #1e293b;
+  color: #38bdf8;
+  font-size: 15px;
+}
+
+td {
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+tbody tr:hover {
+  background-color: #162036;
+}
+
+.precio-tabla {
+  font-weight: bold;
+  color: #facc15;
+  white-space: nowrap;
+}
+
+.nota-promo {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+/* =========================================
+   9. ESTILOS PARA LA SECCIÓN DE HORARIOS
+   ========================================= */
+  
+#horarios h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 18px;
+}
+
+.contenedor-horarios {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: left;
+  font-size: 1.4rem;
+  line-height: 1.65;
+}
+
+.lista-datos {
+  list-style-position: inside;
+  margin-bottom: 16px;
+}
+
+.lista-datos li {
+  margin-bottom: 12px;
+}
+
+.aviso {
+  background-color: #1e293b;
+  border-left: 4px solid #facc15;
+  padding: 16px 20px;
+  border-radius: 6px;
+  font-size: 1.3rem;
+}
+#combos h2,
+.subtitulo-combos,
+.nota-promo {
+  text-align: center;
+}
+
+.subtitulo-combos {
+  margin-bottom: 18px;
+  color: #cbd5e1;
+}
+
+.lista-combos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.item-combo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background-color: #0b0f19;
+  border: 1px solid #26334d;
+  border-radius: 8px;
+  padding: 14px 18px;
+  text-align: left;
+}
+
+.info-combo h3 {
+  color: #f8fafc;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.info-combo p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.precio-combo {
+  color: #facc15;
+  font-weight: bold;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.nota-promo {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
