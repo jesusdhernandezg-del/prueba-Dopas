@@ -1,5 +1,5 @@
 /* =========================================
-   1. RESET Y CONFIGURACIÓN BASE
+1. RESET Y CONFIGURACIÓN BASE
    ========================================= */
 * {
   box-sizing: border-box;
@@ -13,7 +13,13 @@ html {
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background-color: #070c15;
+  background-color: #090611;
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.14), transparent 38%),
+    radial-gradient(circle at 85% 18%, rgba(217, 70, 239, 0.14), transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(74, 222, 128, 0.07), transparent 45%),
+    linear-gradient(180deg, #12091d 0%, #090611 55%, #06050c 100%);
+  background-attachment: fixed;
   color: #f1f5f9;
   line-height: 1.6;
 }
@@ -25,7 +31,7 @@ img {
 }
 
 /* =========================================
-   2. ENCABEZADO, LOGO Y NAVEGACIÓN
+2. ENCABEZADO, LOGO Y NAVEGACIÓN
    ========================================= */
 header {
   max-width: 1320px;
@@ -35,7 +41,7 @@ header {
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.24);
 }
 
 header .marca-contenedor {
@@ -52,11 +58,14 @@ header .marca-contenedor img {
   display: block;
   object-fit: contain;
   border-radius: 10px;
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, filter 0.3s ease;
 }
+
 header .marca-contenedor img:hover {
   transform: scale(1.04);
+  filter: drop-shadow(0 6px 16px rgba(56, 189, 248, 0.22));
 }
+
 header h1 {
   font-size: 1.5rem;
   color: #f8fafc;
@@ -70,14 +79,20 @@ header .rif {
   margin-top: 2px;
 }
 
+header nav,
 nav {
+  width: 100%;
   display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
   align-items: center;
   gap: 18px;
   flex-wrap: wrap;
 }
 
+header nav a,
 nav a {
+  margin-left: 0;
   color: #e2e8f0;
   text-decoration: none;
   font-weight: bold;
@@ -86,13 +101,14 @@ nav a {
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
+header nav a:hover,
 nav a:hover {
   color: #facc15;
   background-color: rgba(250, 204, 21, 0.08);
 }
 
 /* =========================================
-   3. CONTENEDOR PRINCIPAL Y SECCIONES
+3. CONTENEDOR PRINCIPAL Y SECCIONES
    ========================================= */
 main {
   max-width: 1320px;
@@ -104,11 +120,11 @@ main {
 }
 
 section {
-  background-color: #121a2b;
+  background-color: rgba(16, 13, 29, 0.92);
   padding: 32px 28px;
   border-radius: 12px;
-  border: 1px solid #24334d;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
 .encabezado-seccion {
@@ -128,12 +144,12 @@ section {
 }
 
 /* =========================================
-   4. BIENVENIDA (HERO) Y GALERÍA VISUAL
+4. BIENVENIDA (HERO) Y GALERÍA VISUAL
    ========================================= */
 .hero {
   width: 100%;
   text-align: center;
-  background: linear-gradient(180deg, #162138 0%, #121a2b 100%);
+  background: linear-gradient(180deg, rgba(28, 17, 48, 0.96) 0%, rgba(16, 13, 29, 0.94) 100%);
 }
 
 .etiqueta-hero {
@@ -179,8 +195,8 @@ section {
 
 .galeria-hero {
   display: grid;
-  grid-template-columns: repeat(3, minmax(220px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 18px;
   margin-top: 24px;
 }
 
@@ -201,6 +217,11 @@ section {
   width: 100%;
   height: 210px;
   object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.foto-muestra:hover img {
+  transform: scale(1.03);
 }
 
 .foto-muestra figcaption {
@@ -212,8 +233,37 @@ section {
 }
 
 /* =========================================
-   5. MENÚ EN CSS GRID Y TARJETAS
+5. MENÚ, FILTROS Y TARJETAS
    ========================================= */
+.filtros-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.btn-filtro {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background-color: #0f172a;
+  color: #f1f5f9;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-filtro:hover {
+  border-color: #facc15;
+}
+
+.btn-filtro.activo {
+  background-color: #facc15;
+  color: #070c15;
+  border-color: #facc15;
+  font-weight: 700;
+}
+
 .grid-categorias {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -221,10 +271,17 @@ section {
 }
 
 .tarjeta-categoria {
-  background-color: #0c1320;
-  border: 1px solid #24334d;
+  background-color: rgba(10, 8, 19, 0.92);
+  border: 1px solid rgba(217, 70, 239, 0.22);
   border-radius: 10px;
   padding: 20px;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tarjeta-categoria:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.14), 0 8px 20px rgba(0, 0, 0, 0.45);
 }
 
 .tarjeta-categoria h3 {
@@ -261,24 +318,199 @@ section {
   color: #94a3b8;
 }
 
+.btn-agregar {
+  margin-top: 8px;
+  padding: 6px 12px;
+  background-color: transparent;
+  color: #facc15;
+  border: 1px solid #facc15;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.btn-agregar:hover,
+.btn-agregar:active {
+  background-color: #facc15;
+  color: #070c15;
+}
+
+.btn-agregar:active {
+  transform: scale(0.95);
+}
+
+.btn-agregar.agregado-flash {
+  background-color: #facc15;
+  color: #070c15;
+  transform: scale(1.04);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+}
+
 /* =========================================
-   6. HORARIOS, FORMULARIO Y PIE DE PÁGINA
+6. COMBOS Y PROMOCIONES
    ========================================= */
-.lista-horarios {
-  list-style: none;
-  display: grid;
-  gap: 10px;
-  max-width: 600px;
+#combos h2,
+.subtitulo-combos,
+.nota-promo {
+  text-align: center;
+}
+
+#combos h2 {
+  margin-bottom: 14px;
+}
+
+.subtitulo-combos {
+  margin-bottom: 18px;
+  color: #cbd5e1;
+}
+
+.lista-combos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 780px;
   margin: 0 auto;
 }
 
-.lista-horarios li {
+.item-combo {
   display: flex;
   justify-content: space-between;
-  padding: 10px 14px;
-  background-color: #0c1320;
+  align-items: center;
+  gap: 16px;
+  background-color: #0b0f19;
+  border: 1px solid #26334d;
   border-radius: 8px;
-  border: 1px solid #1e293b;
+  padding: 14px 18px;
+  text-align: left;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.item-combo:hover {
+  transform: translateY(-3px);
+  border-color: rgba(250, 204, 21, 0.55);
+  box-shadow: 0 10px 24px rgba(217, 70, 239, 0.14), 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.info-combo h3 {
+  color: #f8fafc;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.info-combo p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.precio-combo {
+  color: #facc15;
+  font-weight: bold;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.nota-promo {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+/* =========================================
+7. CARRITO, FORMULARIO Y ACCIONES
+   ========================================= */
+.resumen-carrito {
+  background-color: #0b1220;
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.resumen-carrito h3 {
+  color: #facc15;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.lista-carrito {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.item-carrito {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background-color: #111827;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.controles-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-cant {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #334155;
+  background-color: #1e293b;
+  color: #f8fafc;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.total-carrito {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid #1e293b;
+  font-size: 1.05rem;
+}
+
+.total-info {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.total-carrito strong {
+  color: #facc15;
+  font-size: 1.2rem;
+}
+
+.btn-vaciar {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #ef4444;
+  background-color: transparent;
+  color: #fca5a5;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-vaciar:hover {
+  background-color: #ef4444;
+  color: #ffffff;
 }
 
 .formulario-pedido {
@@ -306,128 +538,73 @@ section {
   font-family: inherit;
 }
 
-.formulario-pedido button {
+.aviso-precios {
+  background-color: #0b1220;
+  border-left: 3px solid #facc15;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+.acciones-pedido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.formulario-pedido button,
+#btn-copiar-resumen {
   background-color: #facc15;
   color: #0f172a;
   font-weight: bold;
   border: none;
-  padding: 12px 18px;
+  padding: 12px 16px;
   border-radius: 8px;
   cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .formulario-pedido button:hover {
   background-color: #fde047;
 }
 
-footer {
-  text-align: center;
-  padding: 24px;
-  color: #94a3b8;
-  font-size: 0.9rem;
-  border-top: 1px solid #1e293b;
-}
-
-
- /* =========================================
-   7. adaptacion a pantallas pequeñas
-   ========================================= */
-@media (max-width: 768px) {
-  header {
-    justify-content: center;
-    text-align: center;
-  }
-
-  header .marca-contenedor {
-    flex-direction: column;
-  }
-
-  nav {
-    justify-content: center;
-  }
-
-  .galeria-hero {
-    grid-template-columns: 1fr;
-  }
-}
-header nav {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 24px;
-}
-
-header nav a {
-  margin-left: 0; /* Evita que un margin-left viejo desplace los enlaces */
-  color: #f8fafc;
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.25s ease;
-}
-
-header nav a:hover {
-  color: #38bdf8;
-}
-/* =========================================
-   8. ESTILOS PARA LA SECCIÓN DE COMBOS
-   ========================================= */ 
-#combos h2,
-#combos p {
-  text-align: center;
-}
-
-.tabla-contenedor {
-  overflow-x: auto;
-  margin-top: 16px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: #0b0f19;
-  border-radius: 6px;
-  overflow: hidden;
-  text-align: left;
-}
-
-th,
-td {
-  border: 1px solid #26334d;
-  padding: 12px 14px;
-}
-
-th {
+#btn-copiar-resumen {
   background-color: #1e293b;
-  color: #38bdf8;
-  font-size: 15px;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  font-weight: 600;
 }
 
-td {
-  color: #e5e7eb;
-  font-size: 14px;
+#btn-copiar-resumen:hover {
+  border-color: #facc15;
+  background-color: #273549;
 }
 
-tbody tr:hover {
-  background-color: #162036;
-}
-
-.precio-tabla {
+.boton-whatsapp-directo {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #16a34a;
+  color: #ffffff;
   font-weight: bold;
-  color: #facc15;
-  white-space: nowrap;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  transition: background-color 0.2s ease;
 }
 
-.nota-promo {
-  margin-top: 12px;
-  font-size: 13px;
-  color: #9ca3af;
+.boton-whatsapp-directo:hover {
+  background-color: #15803d;
 }
+
+.tarjeta-categoria .boton-whatsapp-directo {
+  margin-top: 10px;
+}
+
 /* =========================================
-   9. ESTILOS PARA LA SECCIÓN DE HORARIOS
+8. HORARIOS Y PIE DE PÁGINA
    ========================================= */
-  
 #horarios h2 {
   text-align: center;
   font-size: 2rem;
@@ -438,7 +615,7 @@ tbody tr:hover {
   max-width: 680px;
   margin: 0 auto;
   text-align: left;
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   line-height: 1.65;
 }
 
@@ -456,63 +633,50 @@ tbody tr:hover {
   border-left: 4px solid #facc15;
   padding: 16px 20px;
   border-radius: 6px;
-  font-size: 1.3rem;
-}
-#combos h2,
-.subtitulo-combos,
-.nota-promo {
-  text-align: center;
-}
-
-.subtitulo-combos {
-  margin-bottom: 18px;
-  color: #cbd5e1;
-}
-
-.lista-combos {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 780px;
-  margin: 0 auto;
-}
-
-.item-combo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  background-color: #0b0f19;
-  border: 1px solid #26334d;
-  border-radius: 8px;
-  padding: 14px 18px;
-  text-align: left;
-}
-
-.info-combo h3 {
-  color: #f8fafc;
-  font-size: 1.1rem;
-  margin-bottom: 4px;
-}
-
-.info-combo p {
-  color: #94a3b8;
-  font-size: 0.95rem;
-  margin: 0;
-}
-
-.precio-combo {
-  color: #facc15;
-  font-weight: bold;
   font-size: 1.15rem;
-  white-space: nowrap;
 }
 
-.nota-promo {
-  margin-top: 14px;
-  font-size: 0.85rem;
-  color: #9ca3af;
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(217, 70, 239, 0.22);
 }
+
+/* =========================================
+9. ADAPTABILIDAD MÓVIL Y UTILIDADES
+   ========================================= */
+.oculto {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .galeria-hero {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  header .marca-contenedor {
+    flex-direction: column;
+  }
+
+  header nav,
+  nav {
+    justify-content: center;
+  }
+
+  .galeria-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 600px) {
   body {
     overflow-x: hidden;
@@ -534,148 +698,47 @@ tbody tr:hover {
     max-width: 100%;
   }
 }
-/* Botones de agregar al pedido */
-.btn-agregar {
-  margin-top: 8px;
-  padding: 6px 12px;
-  background-color: transparent;
-  color: #facc15;
-  border: 1px solid #facc15;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
+
+/* =========================================
+10. TRANSICIÓN AL FILTRAR Y ESTADOS DE CONFIRMACIÓN
+   ========================================= */
+@keyframes aparecerSuave {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.btn-agregar:hover,
-.btn-agregar:active {
-  background-color: #facc15;
-  color: #070c15;
+.tarjeta-categoria:not(.oculto),
+section[data-categoria]:not(.oculto) {
+  animation: aparecerSuave 0.25s ease both;
 }
 
-/* Resumen del carrito en Pedidos */
-.resumen-carrito {
-  background-color: #0b1220;
-  border: 1px solid #1e293b;
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 20px;
+#btn-copiar-resumen.copiado-ok {
+  background-color: #14532d;
+  color: #dcfce7;
+  border-color: #4ade80;
 }
 
-.resumen-carrito h3 {
-  color: #facc15;
-  margin-bottom: 10px;
-  font-size: 1.1rem;
+/* =========================================
+11. ACENTOS NOCTURNOS SUAVES DEL LOGO
+   ========================================= */
+.encabezado-seccion h2,
+#combos > h2 {
+  text-shadow: 0 0 18px rgba(250, 204, 21, 0.16);
 }
 
-.lista-carrito {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.item-carrito {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  background-color: #111827;
-  padding: 8px 10px;
-  border-radius: 8px;
-  font-size: 0.9rem;
-}
-.total-carrito {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.total-info {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.btn-vaciar {
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid #ef4444;
-  background-color: transparent;
-  color: #fca5a5;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.btn-vaciar:hover {
-  background-color: #ef4444;
-  color: #ffffff;
-}
-.controles-cantidad {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.btn-cant {
-  width: 26px;
-  height: 26px;
-  border: 1px solid #334155;
-  background-color: #1e293b;
-  color: #f8fafc;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.total-carrito {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 10px;
-  border-top: 1px solid #1e293b;
-  font-size: 1.05rem;
-}
-
-.total-carrito strong {
-  color: #facc15;
-  font-size: 1.2rem;
-}
-/* Filtro rápido por categoría */
-.filtros-menu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-
-.btn-filtro {
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid #334155;
-  background-color: #0f172a;
-  color: #f1f5f9;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-}
-
-.btn-filtro:hover {
-  border-color: #facc15;
-}
-
-.btn-filtro.activo {
-  background-color: #facc15;
-  color: #070c15;
-  border-color: #facc15;
-  font-weight: 700;
-}
-
-.oculto {
-  display: none;
+.encabezado-seccion::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 2px;
+  margin: 10px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #d946ef, #facc15);
+  opacity: 0.75;
 }

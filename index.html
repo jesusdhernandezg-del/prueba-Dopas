@@ -17,6 +17,7 @@
       <a href="#inicio">Inicio</a>
       <a href="#menu">Menú</a>
       <a href="#combos">Combos</a>
+      <a href="#bebidas">Bebidas</a>
       <a href="#contacto">Pedidos</a>
       <a href="#horarios">Horarios</a>
     </nav>
@@ -26,24 +27,64 @@
     <section class="hero">
       <span class="etiqueta-hero">Bar &amp; Restaurante</span>
       <h2>Bienvenidos a D'COPA'S Bar Rest</h2>
+      <p>
+        Revisa nuestro menú, combos y bebidas, arma tu pedido sumando productos al carrito y envíalo o cópialo en segundos para consultar o pedir por WhatsApp.
+      </p>
       <a href="#menu" class="boton-enlace">Explorar el menú</a>
 
       <div class="galeria-hero">
+        <!-- FILA 1 (4 imágenes) -->
+        <figure class="foto-muestra">
+          <img src="img/hamburguesa-normal.jpg" alt="Hamburguesa de D'Copa's Bar Rest">
+          <figcaption>Hamburguesa clásica</figcaption>
+        </figure>
+        <figure class="foto-muestra">
+          <img src="img/hamburguesa-Especial.jpg" alt="Segunda hamburguesa especial del local">
+          <figcaption>Hamburguesa Especial</figcaption>
+        </figure>
         <figure class="foto-muestra">
           <img src="img/toci-queso.jpg" alt="Hamburguesa de D'Copa's Bar Rest">
           <figcaption>Toci-Queso</figcaption>
         </figure>
         <figure class="foto-muestra">
-          <img src="img/perroConCarne.jpg" alt="Perro caliente de D'Copa's Bar Rest">
-          <figcaption>Perro Con Carne</figcaption>
+          <img src="img/hamburguesa-mixta.jpg" alt="Segunda hamburguesa especial del local">
+          <figcaption>Hamburguesa Mixta</figcaption>
+        </figure>
+
+        <!-- FILA 2 (4 imágenes) -->
+        <figure class="foto-muestra">
+          <img src="img/big-doble.jpg" alt="Segunda hamburguesa especial del local">
+          <figcaption>Big Doble</figcaption>
+        </figure>
+        <figure class="foto-muestra">
+          <img src="img/club-house.jpg" alt="Hamburguesa de D'Copa's Bar Rest">
+          <figcaption>Club House</figcaption>
+        </figure>
+        <figure class="foto-muestra">
+          <img src="img/club-house-especial.jpg" alt="Hamburguesa de D'Copa's Bar Rest">
+          <figcaption>Club House Especial</figcaption>
+        </figure>
+        <figure class="foto-muestra">
+          <img src="img/perro-clasico.jpg" alt="Perro caliente de D'Copa's Bar Rest">
+          <figcaption>Perro clásico</figcaption>
+        </figure>
+
+        <!-- FILA 3 (4 imágenes) -->
+        <figure class="foto-muestra">
+          <img src="img/perro-especial.jpg" alt="Perro caliente de D'Copa's Bar Rest">
+          <figcaption>Perro especial</figcaption>
+        </figure>
+        <figure class="foto-muestra">
+          <img src="img/perro-con-carne.jpg" alt="Perro caliente de D'Copa's Bar Rest">
+          <figcaption>Perro con carne</figcaption>
         </figure>
         <figure class="foto-muestra">
           <img src="img/salchipapa.jpg" alt="Salchipapa de D'Copa's Bar Rest">
           <figcaption>Salchipapa</figcaption>
         </figure>
         <figure class="foto-muestra">
-          <img src="img/hamburguesaEspecial.jpg" alt="Segunda hamburguesa especial del local">
-          <figcaption>Hamburguesa Especial</figcaption>
+          <img src="img/salchipapa-especial.jpg" alt="Salchipapa de D'Copa's Bar Rest">
+          <figcaption>Salchipapa Especial</figcaption>
         </figure>
       </div>
     </section>
@@ -57,8 +98,11 @@
         <button type="button" class="btn-filtro" data-filtro="hamburguesas">Hamburguesas</button>
         <button type="button" class="btn-filtro" data-filtro="perros">Perros Calientes</button>
         <button type="button" class="btn-filtro" data-filtro="papas">Salchipapas y Papas</button>
+        <button type="button" class="btn-filtro" data-filtro="clubhouse">Club House</button>
+        <!--<button type="button" class="btn-filtro" data-filtro="parrilla">Parrilla</button>-->
         <button type="button" class="btn-filtro" data-filtro="combos">Combos</button>
       </div>
+
       <div class="grid-categorias">
         <article class="tarjeta-categoria" data-categoria="hamburguesas">
           <h3>Hamburguesas</h3>
@@ -68,7 +112,7 @@
                 <strong>Clásica</strong>
                 <span class="precio">4$</span>
               </div>
-              <p class="ingredientes">Pan brioche, carne, lechuga, tomate, cebolla, papas.</p>
+              <p class="ingredientes">Pan, carne, lechuga, tomate, cebolla.</p>
               <button type="button" class="btn-agregar" data-nombre="Hamburguesa Clásica" data-precio="4">Agregar al pedido</button>
             </li>
             <li>
@@ -76,7 +120,7 @@
                 <strong>Especial</strong>
                 <span class="precio">5.5$</span>
               </div>
-              <p class="ingredientes">Pan brioche, carne, lechuga, tomate, cebolla, papa, queso cheddar, jamón, huevo.</p>
+              <p class="ingredientes">Pan, carne, lechuga, tomate, cebolla, queso cheddar, jamón, huevo, acompañada de papas.</p>
               <button type="button" class="btn-agregar" data-nombre="Hamburguesa Especial" data-precio="5.5">Agregar al pedido</button>
             </li>
             <li>
@@ -84,7 +128,7 @@
                 <strong>Toci-Queso</strong>
                 <span class="precio">4.5$</span>
               </div>
-              <p class="ingredientes">Pan brioche, carne, queso cheddar, tocineta.</p>
+              <p class="ingredientes">Pan, carne, queso cheddar, tocineta.</p>
               <button type="button" class="btn-agregar" data-nombre="Toci-Queso" data-precio="4.5">Agregar al pedido</button>
             </li>
             <li>
@@ -92,7 +136,7 @@
                 <strong>Mixta</strong>
                 <span class="precio">6$</span>
               </div>
-              <p class="ingredientes">Carne, queso cheddar, lechuga, tomate, cebolla, carne mechada.</p>
+              <p class="ingredientes">Pan, carne, queso cheddar, lechuga, tomate, cebolla, carne mechada.</p>
               <button type="button" class="btn-agregar" data-nombre="Mixta" data-precio="6">Agregar al pedido</button>
             </li>
             <li>
@@ -100,7 +144,7 @@
                 <strong>Big-Doble</strong>
                 <span class="precio">9$</span>
               </div>
-              <p class="ingredientes">Doble carne, doble tocineta, doble queso, doble huevo, doble lechuga, tomate, cebolla y ración de papas.</p>
+              <p class="ingredientes">Pan, doble carne, doble tocineta, doble queso, doble huevo, doble lechuga, tomate, cebolla, acompañada de papas.</p>
               <button type="button" class="btn-agregar" data-nombre="Big-Doble" data-precio="9">Agregar al pedido</button>
             </li>
           </ul>
@@ -128,16 +172,16 @@
             <li>
               <div class="plato-top">
                 <strong>Perro con Carne</strong>
-                <span class="precio">[Consultar]</span>
+                <span class="precio">5$</span>
               </div>
               <p class="ingredientes">Salchicha, 120g de carne, queso amarillo, salsas de la casa.</p>
-              <button type="button" class="btn-agregar" data-nombre="Perro con Carne" data-precio="0">Agregar al pedido</button>
+              <button type="button" class="btn-agregar" data-nombre="Perro con Carne" data-precio="5">Agregar al pedido</button>
             </li>
           </ul>
         </article>
 
         <article class="tarjeta-categoria" data-categoria="papas">
-          <h3>Salchipapas y Ración de Papas</h3>
+          <h3>Salchipapas y Raciones de Papas</h3>
           <ul class="lista-platos">
             <li>
               <div class="plato-top">
@@ -146,6 +190,14 @@
               </div>
               <p class="ingredientes">Papas fritas, salchicha, queso cheddar fundido, salsas de la casa.</p>
               <button type="button" class="btn-agregar" data-nombre="Salchipapa Clásico" data-precio="5.5">Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Salchipapa Especial</strong>
+                <span class="precio">5.5$</span>
+              </div>
+              <p class="ingredientes">Papas fritas, salchicha, carne mechada, queso cheddar fundido, salsas de la casa.</p>
+              <button type="button" class="btn-agregar" data-nombre="Salchipapa Especial" data-precio="5.5">Agregar al pedido</button>
             </li>
             <li>
               <div class="plato-top">
@@ -166,13 +218,61 @@
           </ul>
         </article>
       </div>
-
-      <!-- <div class="afiche-menu">
-        <h3>Carta Visual del Local</h3>
-        <p>Explora nuestro menú completo.</p>
-        <img src="img/menu.jpg" alt="Menú visual de D'Copa's Bar Rest" class="imagen-menu">
-      </div> -->
     </section>
+
+    <section id="clubhouse" data-categoria="clubhouse">
+      <div class="encabezado-seccion">
+        <h2>Club House</h2>
+        <p>Preparados al momento, ideales para compartir o acompañar.</p>
+      </div>
+
+      <div class="grid-categorias">
+        <article class="tarjeta-categoria">
+          <h3>Opciones Club House</h3>
+          <ul class="lista-platos">
+            <li>
+              <div class="plato-top">
+                <strong>Club House Clásico</strong>
+                <span class="precio">6$</span>
+              </div>
+              <p class="ingredientes">Pan de sándwich, carne, huevo, lechuga, tomate, salsas de la casa, acompañada de papas.</p>
+              <button type="button" class="btn-agregar" data-nombre="Club House Clásico" data-precio="6">Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Club House Especial</strong>
+                <span class="precio">8$</span>
+              </div>
+              <p class="ingredientes">Pan de sándwich, carne, tocineta, queso, huevo, lechuga, tomate, salsas de la casa, acompañada de papas.</p>
+              <button type="button" class="btn-agregar" data-nombre="Club House Especial" data-precio="8">Agregar al pedido</button>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!--<section id="parrilla" data-categoria="parrilla">
+      <div class="encabezado-seccion">
+        <h2>Parrilla</h2>
+        <p>Próximamente y por disponibilidad del local: raciones a la parrilla.</p>
+      </div>
+
+      <div class="grid-categorias">
+        <article class="tarjeta-categoria">
+          <h3>Especialidades a la Parrilla</h3>
+          <ul class="lista-platos">
+            <li>
+              <div class="plato-top">
+                <strong>Ración / Corte a la Parrilla</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">Consulta disponibilidad del día, término y acompañantes.</p>
+              <button type="button" class="btn-agregar" data-nombre="Parrilla (Consultar)" data-precio="0">Agregar al pedido</button>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>-->
 
     <section id="combos" data-categoria="combos">
       <h2>Combos y Promociones</h2>
@@ -216,6 +316,190 @@
       </div>
     </section>
 
+    <section id="bebidas">
+      <div class="encabezado-seccion">
+        <h2>🍻 Bebidas</h2>
+        <p>Servicios completos con hielo, complementos y vasos, además de cervezas y comida. No se venden tragos ni vasos sueltos por separado.</p>
+      </div>
+
+      <div class="grid-categorias">
+        <article class="tarjeta-categoria">
+          <h3>🥤 Refrescos</h3>
+          <ul class="lista-platos">
+            <li>
+              <div class="plato-top">
+                <strong>Refresco 2 litros</strong>
+                <span class="precio">2.20$</span>
+              </div>
+              <p class="ingredientes">Botella de 2 litros; indica el sabor deseado en tu nota.</p>
+              <button type="button" class="btn-agregar" data-nombre="Refresco 2 litros" data-precio="2.20">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Refresco 1.5 litros (1/5)</strong>
+                <span class="precio">1.60$</span>
+              </div>
+              <p class="ingredientes">Presentación de litro y medio; indica sabor en tu nota.</p>
+              <button type="button" class="btn-agregar" data-nombre="Refresco 1.5 litros" data-precio="1.60">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Refresco 1 litro</strong>
+                <span class="precio">1.25$</span>
+              </div>
+              <p class="ingredientes">Botella de 1 litro; indica sabor en tu nota.</p>
+              <button type="button" class="btn-agregar" data-nombre="Refresco 1 litro" data-precio="1.25">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Refresco 355 ml</strong>
+                <span class="precio">0.70$</span>
+              </div>
+              <p class="ingredientes">Presentación personal de 355 ml; indica sabor en tu nota.</p>
+              <button type="button" class="btn-agregar" data-nombre="Refresco 355 ml" data-precio="0.70">➕ Agregar al pedido</button>
+            </li>
+          </ul>
+        </article>
+
+        <article class="tarjeta-categoria">
+          <h3>🍷 Sangrías</h3>
+          <ul class="lista-platos">
+            <li>
+              <div class="plato-top">
+                <strong>Caroreña</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">Presentación en el local.</p>
+              <button type="button" class="btn-agregar" data-nombre="Sangría Caroreña" data-precio="0">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Caroreña de lata</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">Presentación en lata fría.</p>
+              <button type="button" class="btn-agregar" data-nombre="Caroreña de lata" data-precio="0">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>La que manda</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">Presentación en el local.</p>
+              <button type="button" class="btn-agregar" data-nombre="La que manda" data-precio="0">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>La que manda de lata</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">Presentación en lata fría.</p>
+              <button type="button" class="btn-agregar" data-nombre="La que manda de lata" data-precio="0">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Mal portada</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">Consulta disponibilidad al momento.</p>
+              <button type="button" class="btn-agregar" data-nombre="Mal portada" data-precio="0">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Sevillana</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">Consulta disponibilidad al momento.</p>
+              <button type="button" class="btn-agregar" data-nombre="Sevillana" data-precio="0">➕ Agregar al pedido</button>
+            </li>
+          </ul>
+        </article>
+
+        <article class="tarjeta-categoria">
+          <h3>🍺 Cervezas</h3>
+          <ul class="lista-platos">
+            <li>
+              <div class="plato-top">
+                <strong>Cerveza light</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">Bien fría para acompañar.</p>
+              <button type="button" class="btn-agregar" data-nombre="Cerveza light" data-precio="0">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Cerveza polar</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">Bien fría para acompañar.</p>
+              <button type="button" class="btn-agregar" data-nombre="Cerveza polar" data-precio="0">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Caja de cerveza</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">Caja completa; consulta disponibilidad del día.</p>
+              <button type="button" class="btn-agregar" data-nombre="Caja de cerveza" data-precio="0">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Combo de 12 cervezas</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">🎟️ Despacho de 12 cervezas con entrega de ticket para ir tachando las que vayas pidiendo o consumiendo.</p>
+              <button type="button" class="btn-agregar" data-nombre="Combo de 12 cervezas (Ticket)" data-precio="0">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Cerveza de lata grande</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">Lata grande fría.</p>
+              <button type="button" class="btn-agregar" data-nombre="Cerveza de lata grande" data-precio="0">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Cerveza de lata pequeña</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">Lata pequeña fría.</p>
+              <button type="button" class="btn-agregar" data-nombre="Cerveza de lata pequeña" data-precio="0">➕ Agregar al pedido</button>
+            </li>
+            <li>
+              <div class="plato-top">
+                <strong>Solera de lata</strong>
+                <span class="precio">[Consultar]</span>
+              </div>
+              <p class="ingredientes">Solera fría en lata.</p>
+              <button type="button" class="btn-agregar" data-nombre="Solera de lata" data-precio="0">➕ Agregar al pedido</button>
+            </li>
+          </ul>
+        </article>
+
+        <article class="tarjeta-categoria">
+          <h3>🥃 Ron (Consulta directa)</h3>
+          <ul class="lista-platos">
+            <li>
+              <div class="plato-top">
+                <strong>Servicio de Ron</strong>
+                <span class="precio">Consultar al WS</span>
+              </div>
+              <p class="ingredientes">🧊 Servicio completo con hielo, complementos y sus vasos. Variedad sujeta a disponibilidad; no se venden tragos ni vasos sueltos. Escríbenos directo para consultar opciones y precios.</p>
+              <a
+                href="https://wa.me/584243031239?text=Hola%20*D'Copa's%20Bar%20Rest*%2C%20quiero%20consultar%20disponibilidad%20y%20precios%20del%20servicio%20de%20ron."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton-whatsapp-directo"
+              >
+                💬 Consultar ron por WhatsApp
+              </a>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
     <section id="contacto">
       <div class="encabezado-seccion">
         <h2>Pedidos y Consultas</h2>
@@ -223,7 +507,7 @@
       </div>
 
       <div class="resumen-carrito" id="resumen-carrito">
-        <h3>Tu Pedido Actual</h3>
+        <h3>Tu Pedido Actual <span id="contador-carrito">(0)</span></h3>
         <ul class="lista-carrito" id="lista-carrito">
           <li class="carrito-vacio">Aún no has agregado productos del menú.</li>
         </ul>
@@ -242,17 +526,36 @@
           <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
         </div>
 
-        <!-- <div class="campo">
-          <label for="telefono">Teléfono:</label>
-          <input type="tel" id="telefono" name="telefono" required placeholder="Ej. 0424-3031239">
-        </div> para que el cliente ponga su número de contacto y se refleje en el mensaje de WhatsApp-->
-
         <div class="campo">
           <label for="mensaje">¿Qué deseas pedir o consultar?</label>
-          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Puede quitar y/o agregar algun ingrediente, dirección o consulta especial..."></textarea>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Puede quitar y/o agregar algun ingrediente, ..."></textarea>
         </div>
 
-        <button type="submit">Enviar solicitud</button>
+        <div class="campo">
+          <label for="tipo-servicio">Tipo de servicio:</label>
+          <select id="tipo-servicio" name="tipo-servicio">
+            <option value="En el local (Mesa)">En el local (Mesa)</option>
+            <option value="Para llevar">Para llevar</option>
+            <option value="Delivery">Delivery</option>
+          </select>
+        </div>
+
+        <p class="aviso-precios">
+          <strong>Aviso:</strong> Los ítems marcados como <em>[Consultar]</em> no suman al total automático hasta confirmar precio o disponibilidad por WhatsApp.
+        </p>
+
+        <div class="acciones-pedido">
+          <button type="submit">Enviar solicitud</button>
+          <button type="button" id="btn-copiar-resumen">Copiar resumen</button>
+          <a
+            href="https://wa.me/584243031239?text=Hola%20*D'Copa's%20Bar%20Rest*%2C%20tengo%20una%20consulta."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="boton-whatsapp-directo"
+          >
+            Consultar por WhatsApp
+          </a>
+        </div>
       </form>
     </section>
 
